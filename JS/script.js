@@ -104,6 +104,7 @@ function HeaderEffect() {
     }
 }
 
+HeaderEffect()
 window.addEventListener('scroll', HeaderEffect)
 
 // close video modal
@@ -162,3 +163,79 @@ radio.addEventListener("click", () => {
         }
     })
 })
+
+
+
+
+//GSAP
+
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
+document.addEventListener("DOMContentLoaded",()=>{
+    let split = SplitText.create(".moto",{type:"lines",mask:"lines"})
+
+    const heroTL = gsap.timeline({});
+    heroTL.from(split.lines, { y: 100, opacity: 0, rotationX: -90, transformOrigin: "bottom", filter: "blur(10px)", stagger:0.1, duration: 1.5, ease: "power4.out" })
+        .from("#home p", { y: 50, opacity: 0, filter: "blur(10px)", duration: 1.2, ease: "power3.out" }, "-=1")
+        .from("#home a", { y: 50, opacity: 0, filter: "blur(10px)", duration: 1, ease: "power2.out", stagger: .2 }, "-=.9")
+
+    gsap.from(".features .box", {
+        scrollTrigger:{
+            trigger:".features",
+            start:"top 70%"
+        },
+        x:-50,
+        opacity:0,
+        filter:"blur(10px)",
+        duration:.8,
+        stagger:.3});
+
+    gsap.utils.toArray("section .title").forEach((title)=>{
+        gsap.from(title, { y: 50, opacity: 0, filter: "blur(10px)", duration: 1.2, ease: "power3.out",
+            scrollTrigger: { 
+                trigger: title,
+                start:"top 75%",
+                toggleActions: "play reset play reset"}});
+    })
+
+    gsap.from("#about .about-img-1", {
+        scrollTrigger: {
+            trigger: "#about",
+            start: "top 60%"
+        },
+        x: -50,
+        opacity: 0,
+        filter: "blur(10px)",
+        duration: 1.2,
+        ease: "power3.out"
+    });
+
+    gsap.from("#about .about-img-2", {
+        scrollTrigger: {
+            trigger: "#about .text-2",
+            start: "top 60%"
+        },
+        x: 50,
+        opacity: 0,
+        filter: "blur(10px)",
+        duration: 1.2,
+        ease: "power3.out"
+    });
+
+    gsap.from("#about .question", {
+        scrollTrigger: {
+            trigger: "#about .text-2",
+            start: "top 60%"
+        },
+        y: 50,
+        opacity: 0,
+        filter: "blur(10px)",
+        duration: 1.2,
+        ease: "power3.out",
+        stagger:.3
+    });
+})
+

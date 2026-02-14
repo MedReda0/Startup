@@ -13,6 +13,7 @@
 * {
     font-family: "Inter", sans-serif;
     scroll-behavior: smooth;
+    box-sizing: border-box;
 }
 
 @theme {
@@ -67,6 +68,18 @@ section {
     @apply text-text-2color !leading-relaxed md:text-lg
 }
 
+.question {
+    @apply mb-10 text-left
+}
+
+.question h2 {
+    @apply dark:text-white mb-4 text-xl sm:text-2xl lg:text-xl xl:text-2xl !leading-tight font-bold
+}
+
+.question p {
+    @apply text-text-2color text-base sm:text-lg font-medium leading-relaxed
+}
+
 .box {
     @apply dark:bg-dark-box
 }
@@ -101,18 +114,6 @@ section {
 
 .checklist li ion-icon {
     @apply translate-y-[-1px] text-[22px]
-}
-
-.text-2 .title {
-    @apply mb-10 text-left
-}
-
-.text-2 .title h2 {
-    @apply text-xl sm:text-2xl lg:text-xl xl:text-2xl
-}
-
-.text-2 .title p {
-    @apply text-base sm:text-lg font-medium leading-relaxed
 }
 
 .users .box {
